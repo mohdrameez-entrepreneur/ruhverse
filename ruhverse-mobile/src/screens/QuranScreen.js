@@ -13,8 +13,10 @@ import { Colors } from '../constants/colors';
 import surahsData from '../../assets/quran/surahs.json';
 import { getCachedSurahNumbers } from '../services/quranService';
 import { useTheme } from '../context/ThemeContext';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 export default function QuranScreen({ navigation }) {
+  const insets = useSafeAreaInsets();
   const { theme } = useTheme();
   const [search, setSearch] = useState('');
   const [filterType, setFilterType] = useState('All'); // 'All', 'Meccan', 'Medinan'
@@ -44,7 +46,7 @@ export default function QuranScreen({ navigation }) {
   return (
     <View style={[styles.container, { backgroundColor: theme.background }]}>
       {/* Search & Filter Header */}
-      <View style={[styles.headerBox, { backgroundColor: theme.background }]}>
+      <View style={[styles.headerBox, { backgroundColor: theme.background, paddingTop: Math.max(insets.top, 14) }]}>
         <View style={[styles.searchBar, { backgroundColor: theme.glassSurface, borderColor: theme.glassBorderSubtle }]}>
           <Ionicons name="search" size={18} color={theme.textSecondary} />
           <TextInput

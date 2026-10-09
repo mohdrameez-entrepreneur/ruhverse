@@ -41,11 +41,18 @@
     "web": {
       "favicon": "./assets/favicon.png"
     },
+    "runtimeVersion": {
+      "policy": "appVersion"
+    },
+    "updates": {
+      "url": "https://u.expo.dev/929ce63d-83c5-463b-9109-fdca25c2047f"
+    },
     "plugins": [
       "expo-asset",
       "expo-font",
       "expo-status-bar",
-      "expo-audio"
+      "expo-audio",
+      "expo-updates"
     ],
     "extra": {
       "eas": {

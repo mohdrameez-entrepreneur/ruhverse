@@ -8,10 +8,14 @@ import {
 import { Magnetometer } from 'expo-sensors';
 import { Ionicons } from '@expo/vector-icons';
 import { Colors } from '../constants/colors';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useTheme } from '../context/ThemeContext';
 import { calculateQiblaBearing, MAKKAH_COORDINATES } from '../constants/qibla';
 import { DEFAULT_COORDINATES } from '../services/prayerService';
 
 export default function QiblaScreen() {
+  const insets = useSafeAreaInsets();
+  const { theme } = useTheme();
   const [heading, setHeading] = useState(0);
   const [qiblaAngle, setQiblaAngle] = useState(290); // Default for New Delhi ~290.7°
   const [subscription, setSubscription] = useState(null);
@@ -54,7 +58,7 @@ export default function QiblaScreen() {
   const isAligned = Math.abs(needleAngle) < 4 || Math.abs(needleAngle - 360) < 4;
 
   return (
-    <View style={styles.container}>
+    <View style={[styles.container, { backgroundColor: theme.background, paddingTop: Math.max(insets.top, 16) }]}>
       <View style={styles.header}>
         <Text style={styles.title}>Qibla Compass</Text>
         <Text style={styles.subtitle}>

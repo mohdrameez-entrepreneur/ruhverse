@@ -12,6 +12,7 @@ import {
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import * as Location from 'expo-location';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTheme } from '../context/ThemeContext';
 import {
   calculatePrayerTimes,
@@ -119,6 +120,7 @@ const WORLD_CITIES = [
 ];
 
 export default function PrayerTimesScreen() {
+  const insets = useSafeAreaInsets();
   const { theme } = useTheme();
   const [activeSection, setActiveSection] = useState('daily');
   const [selectedMethod, setSelectedMethod] = useState('Karachi');
@@ -279,7 +281,7 @@ export default function PrayerTimesScreen() {
   return (
     <View style={[styles.container, { backgroundColor: theme.background }]}>
       {/* Top Segmented Navigation Bar */}
-      <View style={styles.topSelectorWrap}>
+      <View style={[styles.topSelectorWrap, { paddingTop: Math.max(insets.top, 12) }]}>
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.selectorScroll}>
           {SECTIONS.map((sec) => {
             const active = activeSection === sec.id;

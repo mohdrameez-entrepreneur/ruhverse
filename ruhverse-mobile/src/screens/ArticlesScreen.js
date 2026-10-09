@@ -28,8 +28,10 @@ const CATEGORIES = [
 ];
 
 import { useTheme } from '../context/ThemeContext';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 export default function ArticlesScreen({ navigation }) {
+  const insets = useSafeAreaInsets();
   const { theme } = useTheme();
   const [articles, setArticles] = useState([]);
   const [filteredArticles, setFilteredArticles] = useState([]);
@@ -79,7 +81,7 @@ export default function ArticlesScreen({ navigation }) {
   }, [articles, selectedCategory, searchQuery]);
 
   return (
-    <View style={[styles.container, { backgroundColor: theme.background }]}>
+    <View style={[styles.container, { backgroundColor: theme.background, paddingTop: insets.top }]}>
       {isCached && <OfflineBanner message="Offline Mode • Reading from Cached Articles" />}
 
       {/* Search Input Bar */}

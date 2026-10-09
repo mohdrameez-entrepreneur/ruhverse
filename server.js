@@ -2745,6 +2745,12 @@ function getBlogSitemapUrls() {
       changefreq: 'monthly',
       priority: '0.67',
       lastmod: getFileSitemapLastMod(resolveBlogFilePath('forgive-someone.html'))
+    },
+    {
+      loc: `${PUBLIC_BASE_URL}/why-disconnected-in-salah`,
+      changefreq: 'monthly',
+      priority: '0.68',
+      lastmod: getFileSitemapLastMod(resolveBlogFilePath('disconnected-in-salah.html'))
     }
   ];
 }
@@ -3117,6 +3123,18 @@ app.get([
 ], (req, res) => {
   if (redirectToCanonicalIfNeeded(req, res, '/how-to-forgive-someone-in-islam')) return;
   sendBlogPage(res, 'forgive-someone.html');
+});
+
+app.get([
+  '/why-disconnected-in-salah',
+  '/why-disconnected-in-salah/',
+  '/why-disconnected-in-salah.html',
+  '/disconnected-in-salah',
+  '/disconnected-in-salah/',
+  '/disconnected-in-salah.html'
+], (req, res) => {
+  if (redirectToCanonicalIfNeeded(req, res, '/why-disconnected-in-salah')) return;
+  sendBlogPage(res, 'disconnected-in-salah.html');
 });
 
 app.get('/prayer-times-city.html', (req, res) => {
