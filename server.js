@@ -2751,6 +2751,12 @@ function getBlogSitemapUrls() {
       changefreq: 'monthly',
       priority: '0.68',
       lastmod: getFileSitemapLastMod(resolveBlogFilePath('disconnected-in-salah.html'))
+    },
+    {
+      loc: `${PUBLIC_BASE_URL}/why-i-feel-like-a-fake-muslim`,
+      changefreq: 'monthly',
+      priority: '0.68',
+      lastmod: getFileSitemapLastMod(resolveBlogFilePath('why-i-feel-like-a-fake-muslim.html'))
     }
   ];
 }
@@ -3135,6 +3141,23 @@ app.get([
 ], (req, res) => {
   if (redirectToCanonicalIfNeeded(req, res, '/why-disconnected-in-salah')) return;
   sendBlogPage(res, 'disconnected-in-salah.html');
+});
+
+app.get([
+  '/why-i-feel-like-a-fake-muslim',
+  '/why-i-feel-like-a-fake-muslim/',
+  '/why-i-feel-like-a-fake-muslim.html',
+  '/why-feel-like-a-fake-muslim',
+  '/why-feel-like-a-fake-muslim/',
+  '/why-feel-like-a-fake-muslim.html',
+  '/fake-muslim',
+  '/fake-muslim/',
+  '/fake-muslim.html',
+  '/blog/why-i-feel-like-a-fake-muslim',
+  '/blog/why-i-feel-like-a-fake-muslim/'
+], (req, res) => {
+  if (redirectToCanonicalIfNeeded(req, res, '/why-i-feel-like-a-fake-muslim')) return;
+  sendBlogPage(res, 'why-i-feel-like-a-fake-muslim.html');
 });
 
 app.get('/prayer-times-city.html', (req, res) => {

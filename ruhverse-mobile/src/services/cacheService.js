@@ -12,7 +12,7 @@ const CACHE_KEYS = {
 
 import originalArticles from '../data/originalArticles.json';
 
-// All 19 authentic original blog articles from RuhVerse with full content
+// All 20 authentic original blog articles from RuhVerse with full content
 export const SEED_ARTICLES = originalArticles;
 
 /**
