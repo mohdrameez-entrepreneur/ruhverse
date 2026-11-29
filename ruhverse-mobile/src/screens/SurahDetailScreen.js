@@ -11,7 +11,7 @@ import {
 import { createAudioPlayer, setAudioModeAsync } from 'expo-audio';
 import * as Clipboard from 'expo-clipboard';
 import { Ionicons } from '@expo/vector-icons';
-import { Colors } from '../constants/colors';
+import { Colors, Fonts } from '../constants/colors';
 import { fetchSurahAyahs, getAyahAudioUrl } from '../services/quranService';
 import { useBookmarks } from '../context/BookmarkContext';
 import { useTheme } from '../context/ThemeContext';
@@ -378,8 +378,8 @@ export default function SurahDetailScreen({ route, navigation }) {
           showsVerticalScrollIndicator={false}
           contentContainerStyle={[styles.content, playerVisible && { paddingBottom: 130 }]}
         >
-          {/* Bismillah Header Card (Except Surah At-Tawbah 9) */}
-          {surah?.number !== 9 && (
+          {/* Bismillah Header Card (Except Al-Fatihah 1 where Bismillah is Ayah 1:1, and At-Tawbah 9) */}
+          {surah?.number !== 1 && surah?.number !== 9 && (
             <View
               style={[
                 styles.bismillahCard,
@@ -551,15 +551,11 @@ export default function SurahDetailScreen({ route, navigation }) {
           style={[
             styles.playerBar,
             {
-              backgroundColor: theme.surface,
-              borderColor: theme.gold,
-              borderWidth: 1.5,
+              backgroundColor: theme.surfaceElevated || theme.surface,
+              borderColor: theme.surfaceBorder,
             },
           ]}
         >
-          {/* Gold Hairline Top Trim */}
-          <View style={[styles.playerBarTrim, { backgroundColor: theme.gold }]} />
-
           {/* Top Progress & Reciter Row */}
           <View style={styles.playerTopRow}>
             <View style={styles.playerMeta}>
@@ -567,14 +563,13 @@ export default function SurahDetailScreen({ route, navigation }) {
                 style={[
                   styles.reciterPill,
                   {
-                    backgroundColor: theme.goldSoft,
-                    borderColor: theme.gold,
-                    borderWidth: 1,
+                    backgroundColor: theme.primaryTint,
+                    borderColor: theme.primaryGlow,
                   },
                 ]}
               >
-                <Ionicons name="mic-outline" size={12} color={theme.goldDark || theme.gold} />
-                <Text style={[styles.reciterText, { color: theme.goldDark || theme.gold }]}>
+                <Ionicons name="mic" size={12} color={theme.primary} />
+                <Text style={[styles.reciterText, { color: theme.primary }]} numberOfLines={1}>
                   Mishary Rashid Alafasy
                 </Text>
               </View>
@@ -582,8 +577,12 @@ export default function SurahDetailScreen({ route, navigation }) {
                 {surah?.englishName} • Verse {currentAyahIdx + 1} of {ayahs.length}
               </Text>
             </View>
-            <TouchableOpacity style={styles.closePlayerBtn} onPress={stopAudio}>
-              <Ionicons name="close" size={20} color={theme.textSecondary} />
+            <TouchableOpacity
+              style={[styles.closePlayerBtn, { backgroundColor: theme.surface }]}
+              onPress={stopAudio}
+              hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+            >
+              <Ionicons name="close" size={18} color={theme.textSecondary} />
             </TouchableOpacity>
           </View>
 
@@ -597,7 +596,7 @@ export default function SurahDetailScreen({ route, navigation }) {
               <Ionicons
                 name="play-skip-back"
                 size={22}
-                color={currentAyahIdx > 0 ? (theme.goldDark || theme.gold) : theme.textTertiary}
+                color={currentAyahIdx > 0 ? theme.text : theme.textTertiary}
               />
             </TouchableOpacity>
 
@@ -606,8 +605,6 @@ export default function SurahDetailScreen({ route, navigation }) {
                 styles.playerPlayPauseBtn,
                 {
                   backgroundColor: theme.primary,
-                  borderColor: theme.gold,
-                  borderWidth: 2,
                 },
               ]}
               onPress={togglePlayPause}
@@ -619,7 +616,7 @@ export default function SurahDetailScreen({ route, navigation }) {
               ) : (
                 <Ionicons
                   name={isPlaying ? 'pause' : 'play'}
-                  size={24}
+                  size={22}
                   color="#FFFFFF"
                   style={!isPlaying && { marginLeft: 2 }}
                 />
@@ -634,7 +631,7 @@ export default function SurahDetailScreen({ route, navigation }) {
               <Ionicons
                 name="play-skip-forward"
                 size={22}
-                color={currentAyahIdx < ayahs.length - 1 ? (theme.goldDark || theme.gold) : theme.textTertiary}
+                color={currentAyahIdx < ayahs.length - 1 ? theme.text : theme.textTertiary}
               />
             </TouchableOpacity>
           </View>
@@ -808,8 +805,8 @@ const styles = StyleSheet.create({
   },
   ayahCard: {
     backgroundColor: Colors.surface,
-    padding: 16,
-    borderRadius: 16,
+    padding: 18,
+    borderRadius: 18,
     marginBottom: 14,
     borderWidth: 1,
     borderColor: Colors.surfaceBorder,
@@ -868,15 +865,15 @@ const styles = StyleSheet.create({
   },
   transliterationText: {
     color: Colors.primaryLight,
-    fontSize: 13,
+    fontSize: 13.5,
     fontStyle: 'italic',
-    lineHeight: 19,
+    lineHeight: 20,
     marginBottom: 8,
   },
   translationText: {
     color: Colors.textMain,
-    fontSize: 14.5,
-    lineHeight: 22,
+    fontSize: 15.5,
+    lineHeight: 24,
   },
   playerBar: {
     position: 'absolute',
@@ -889,45 +886,48 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     overflow: 'hidden',
     shadowColor: Colors.shadowColor,
-    shadowOffset: { width: 0, height: 8 },
-    shadowOpacity: 0.18,
-    shadowRadius: 18,
-    elevation: 8,
-  },
-  playerBarTrim: {
-    position: 'absolute',
-    top: 0,
-    left: 0,
-    right: 0,
-    height: 3,
+    shadowOffset: { width: 0, height: 10 },
+    shadowOpacity: 0.24,
+    shadowRadius: 20,
+    elevation: 10,
   },
   playerTopRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    alignItems: 'center',
-    marginBottom: 10,
+    alignItems: 'flex-start',
+    marginBottom: 12,
   },
   playerMeta: {
     flex: 1,
-    marginRight: 10,
+    marginRight: 12,
   },
   reciterPill: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 4,
-    marginBottom: 2,
+    alignSelf: 'flex-start',
+    gap: 5,
+    paddingHorizontal: 10,
+    paddingVertical: 4,
+    borderRadius: 999,
+    borderWidth: 1,
+    marginBottom: 6,
   },
   reciterText: {
-    fontSize: 11,
+    fontSize: 11.5,
     fontWeight: '700',
-    letterSpacing: 0.3,
+    letterSpacing: 0.2,
   },
   playerAyahStatus: {
-    fontSize: 13,
-    fontWeight: '600',
+    fontFamily: Fonts.display,
+    fontSize: 15,
+    fontWeight: '700',
   },
   closePlayerBtn: {
-    padding: 4,
+    width: 30,
+    height: 30,
+    borderRadius: 15,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   playerControlsRow: {
     flexDirection: 'row',

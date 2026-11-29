@@ -10,12 +10,14 @@ import {
   Alert,
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Ionicons } from '@expo/vector-icons';
-import { Colors } from '../constants/colors';
+import { Colors, Fonts } from '../constants/colors';
 import Header from '../components/Header';
 import NextPrayerCard from '../components/NextPrayerCard';
 import ArticleCard from '../components/ArticleCard';
 import SupportModal from '../components/SupportModal';
+import BuyMeCoffeeModal from '../components/BuyMeCoffeeModal';
 import TransparencyAlertModal from '../components/TransparencyAlertModal';
 import { LinearGradient } from 'expo-linear-gradient';
 import {
@@ -28,6 +30,8 @@ import { calculateCelestialTracker } from '../services/celestialService';
 import { useTheme } from '../context/ThemeContext';
 
 const { height: SCREEN_HEIGHT } = Dimensions.get('window');
+const APP_VISIT_COUNT_KEY = '@ruhverse_app_visit_count';
+let hasTrackedLaunchVisit = false;
 
 /**
  * Smooth Atmospheric Gradient Generator
@@ -35,19 +39,19 @@ const { height: SCREEN_HEIGHT } = Dimensions.get('window');
  * with zero alpha gaps and seamless landing into screen background.
  */
 function computeSmoothAtmosphericGradient(topColor, bgColor, isDark) {
-  const targetBg = bgColor || (isDark ? '#0B1A12' : '#FAF9F6');
+  const targetBg = bgColor || (isDark ? '#0B110E' : '#FAF8F5');
 
   if (!isDark) {
     // Luxurious chromatic ramp from signature emerald softly melting into white/cream background
     return {
       colors: [
-        topColor || '#1A4D2E',
-        '#23633D',
-        '#338354',
-        '#5BA678',
-        '#9FD3B3',
-        '#D9F0E1',
-        '#EEF8F2',
+        topColor || '#164E33',
+        '#1E5E3E',
+        '#2D7A52',
+        '#549B74',
+        '#8BC4A4',
+        '#D0EBE0',
+        '#EAF5EF',
         targetBg,
       ],
       locations: [0.0, 0.18, 0.36, 0.54, 0.72, 0.86, 0.95, 1.0],
@@ -63,8 +67,8 @@ function computeSmoothAtmosphericGradient(topColor, bgColor, isDark) {
   const toHex = ([r, g, b]) =>
     `#${[r, g, b].map((x) => Math.max(0, Math.min(255, Math.round(x))).toString(16).padStart(2, '0')).join('')}`;
 
-  const startRGB = parseHex(topColor || '#123724');
-  const endRGB = parseHex(bgColor || '#0B1A12');
+  const startRGB = parseHex(topColor || '#163825');
+  const endRGB = parseHex(bgColor || '#0B110E');
 
   const stops = [0.0, 0.20, 0.42, 0.64, 0.85, 1.0];
   const colors = stops.map((t) => {
@@ -83,6 +87,7 @@ export default function HomeScreen({ navigation }) {
   const insets = useSafeAreaInsets();
   const { isDarkMode, theme } = useTheme();
   const [supportVisible, setSupportVisible] = useState(false);
+  const [coffeeVisible, setCoffeeVisible] = useState(false);
   const [transparencyAlertVisible, setTransparencyAlertVisible] = useState(false);
   const [prayerTimes, setPrayerTimes] = useState(null);
   const [nextPrayer, setNextPrayer] = useState(null);
@@ -119,6 +124,31 @@ export default function HomeScreen({ navigation }) {
   // Load offline/live articles feed
   useEffect(() => {
     loadArticles();
+  }, []);
+
+  // Show Buy Me a Coffee / UPI panel every 2nd app visit (visits 2, 4, 6, ...)
+  useEffect(() => {
+    if (hasTrackedLaunchVisit) return;
+    hasTrackedLaunchVisit = true;
+    let timerId = null;
+
+    (async () => {
+      try {
+        const rawCount = await AsyncStorage.getItem(APP_VISIT_COUNT_KEY);
+        const nextCount = (parseInt(rawCount || '0', 10) || 0) + 1;
+        await AsyncStorage.setItem(APP_VISIT_COUNT_KEY, String(nextCount));
+
+        if (nextCount > 0 && nextCount % 2 === 0) {
+          timerId = setTimeout(() => {
+            setCoffeeVisible(true);
+          }, 1500);
+        }
+      } catch (_) {}
+    })();
+
+    return () => {
+      if (timerId) clearTimeout(timerId);
+    };
   }, []);
 
   const loadArticles = async () => {
@@ -369,6 +399,9 @@ export default function HomeScreen({ navigation }) {
 
       {/* Support / Keep Ad-Free Modal */}
       <SupportModal visible={supportVisible} onClose={() => setSupportVisible(false)} />
+
+      {/* Second-Visit Buy Me a Coffee Panel */}
+      <BuyMeCoffeeModal visible={coffeeVisible} onClose={() => setCoffeeVisible(false)} />
     </View>
   );
 }
@@ -395,7 +428,7 @@ const styles = StyleSheet.create({
   quickGrid: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    paddingHorizontal: 20,
+    paddingHorizontal: 18,
     marginTop: 10,
     marginBottom: 20,
     gap: 10,
@@ -425,8 +458,8 @@ const styles = StyleSheet.create({
   },
   verseCard: {
     borderRadius: 24,
-    padding: 22,
-    marginHorizontal: 20,
+    padding: 24,
+    marginHorizontal: 18,
     marginVertical: 16,
     borderWidth: 1,
     borderLeftWidth: 4,
@@ -446,18 +479,19 @@ const styles = StyleSheet.create({
     letterSpacing: 0.8,
   },
   verseArabic: {
-    fontSize: 23,
+    fontSize: 24,
     textAlign: 'right',
-    lineHeight: 42,
-    marginBottom: 12,
+    lineHeight: 44,
+    marginBottom: 14,
   },
   verseTranslation: {
-    fontSize: 14.5,
-    lineHeight: 24,
+    fontSize: 15,
+    lineHeight: 25,
     fontStyle: 'italic',
   },
   verseRef: {
-    fontSize: 13,
+    fontFamily: Fonts.display,
+    fontSize: 13.5,
     fontWeight: '700',
     marginTop: 12,
     textAlign: 'right',
@@ -466,14 +500,15 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    paddingHorizontal: 20,
-    marginTop: 26,
+    paddingHorizontal: 18,
+    marginTop: 28,
     marginBottom: 16,
   },
   sectionTitle: {
     color: Colors.text,
-    fontSize: 20,
-    fontWeight: '800',
+    fontFamily: Fonts.display,
+    fontSize: 21,
+    fontWeight: '700',
     letterSpacing: -0.3,
   },
   seeAllText: {

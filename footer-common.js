@@ -197,7 +197,7 @@
               <h4>International / Buy Me a Coffee</h4>
             </div>
             <p class="support-box-subtitle">Support with Card, Apple Pay, Google Pay, or PayPal from anywhere in the world.</p>
-            <a href="https://www.buymeacoffee.com/ruhverse" target="_blank" rel="noopener noreferrer" class="support-gold-action-btn">
+            <a href="https://buymeacoffee.com/mohdrameez" target="_blank" rel="noopener noreferrer" class="support-gold-action-btn">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" style="margin-right: 6px;">
                 <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
               </svg>
@@ -209,6 +209,83 @@
         </div>
       </div>
     </div>
+
+    <!-- 3. Second-Visit Buy Me a Coffee Panel -->
+    <div class="modal ruhverse-support-modal-overlay" id="ruhverse-bmac-modal" aria-hidden="true" role="dialog" aria-labelledby="bmac-modal-title">
+      <div class="modal-content support-dialog-card">
+        <div class="support-dialog-header-row">
+          <div class="support-dialog-badge">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M18 8h1a4 4 0 0 1 0 8h-1"/>
+              <path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/>
+              <line x1="6" y1="1" x2="6" y2="4"/>
+              <line x1="10" y1="1" x2="10" y2="4"/>
+              <line x1="14" y1="1" x2="14" y2="4"/>
+            </svg>
+            <span>Keep RuhVerse Ad-Free</span>
+          </div>
+          <button type="button" class="support-dialog-close-btn" id="bmac-dialog-close-btn" aria-label="Close">&times;</button>
+        </div>
+
+        <h3 id="bmac-modal-title" class="support-dialog-main-title">Built with Care ☕</h3>
+
+        <div class="support-scroll-body">
+          <p class="support-box-subtitle" style="margin: 0 0 12px;">RuhVerse is lovingly built and maintained by an independent solo developer to keep your daily Quran &amp; prayer experience calm and ad-free. If it has brought peace to your day, your support goes a long way.</p>
+
+          <!-- UPI Card (India) -->
+          <div class="support-box-card">
+            <div class="support-box-header">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="5" y="2" width="14" height="20" rx="2" ry="2"/>
+                <line x1="12" y1="18" x2="12.01" y2="18"/>
+              </svg>
+              <h4>Support via UPI (India)</h4>
+            </div>
+            <div class="support-upi-row">
+              <span class="support-upi-code">8287593935@fam</span>
+              <button type="button" class="support-copy-pill" id="bmac-upi-copy-action">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                </svg>
+                <span id="bmac-upi-copy-text">Copy</span>
+              </button>
+            </div>
+            <a href="upi://pay?pa=8287593935@fam&pn=RuhVerse&cu=INR&tn=Support%20RuhVerse%20App" class="support-primary-action-btn">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" style="margin-right: 6px;">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+              </svg>
+              Pay with UPI
+            </a>
+          </div>
+
+          <!-- Buy Me a Coffee Card (Global) -->
+          <div class="support-box-card">
+            <div class="support-box-header">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M18 8h1a4 4 0 0 1 0 8h-1"/>
+                <path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/>
+                <line x1="6" y1="1" x2="6" y2="4"/>
+                <line x1="10" y1="1" x2="10" y2="4"/>
+                <line x1="14" y1="1" x2="14" y2="4"/>
+              </svg>
+              <h4>Buy Me a Coffee (Global)</h4>
+            </div>
+            <p class="support-box-subtitle">Support with Card, Apple Pay, Google Pay, or PayPal from anywhere in the world.</p>
+            <a href="https://buymeacoffee.com/mohdrameez" target="_blank" rel="noopener noreferrer" class="support-gold-action-btn" id="bmac-cta-link">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" style="margin-right: 6px;">
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+              </svg>
+              Buy Me a Coffee
+            </a>
+          </div>
+
+          <div class="support-dialog-actions" style="margin-top: 12px;">
+            <button type="button" class="support-dialog-btn-ghost" id="bmac-later-btn">Maybe Later</button>
+          </div>
+        </div>
+      </div>
+    </div>
     `;
     document.body.appendChild(modalContainer);
   }
@@ -216,6 +293,7 @@
   function initSupportHandlers() {
     const transparencyModal = document.getElementById('ruhverse-transparency-modal');
     const supportModal = document.getElementById('ruhverse-support-modal');
+    const bmacModal = document.getElementById('ruhverse-bmac-modal');
     if (!transparencyModal || !supportModal) return;
 
     function openTransparencyModal() {
@@ -247,6 +325,22 @@
       document.body.classList.remove('modal-open');
     }
 
+    function openBmacModal() {
+      if (!bmacModal) return;
+      bmacModal.style.display = 'flex';
+      bmacModal.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('modal-open');
+    }
+
+    function closeBmacModal() {
+      if (!bmacModal) return;
+      bmacModal.style.display = 'none';
+      bmacModal.setAttribute('aria-hidden', 'true');
+      if (supportModal.style.display !== 'flex' && transparencyModal.style.display !== 'flex') {
+        document.body.classList.remove('modal-open');
+      }
+    }
+
     // Intercept all support clicks
     document.addEventListener('click', function (e) {
       const trigger = e.target.closest('#nav-support-trigger, #footer-support-trigger, #nav-mobile-support-trigger, a[href="#support"], [data-support-trigger]');
@@ -276,6 +370,21 @@
       closeSupportBtn.addEventListener('click', closeSupportModal);
     }
 
+    const closeBmacBtn = document.getElementById('bmac-dialog-close-btn');
+    if (closeBmacBtn) {
+      closeBmacBtn.addEventListener('click', closeBmacModal);
+    }
+
+    const laterBmacBtn = document.getElementById('bmac-later-btn');
+    if (laterBmacBtn) {
+      laterBmacBtn.addEventListener('click', closeBmacModal);
+    }
+
+    const ctaBmacLink = document.getElementById('bmac-cta-link');
+    if (ctaBmacLink) {
+      ctaBmacLink.addEventListener('click', closeBmacModal);
+    }
+
     // Close on outside click
     transparencyModal.addEventListener('click', function (e) {
       if (e.target === transparencyModal) closeTransparencyModal();
@@ -283,11 +392,18 @@
     supportModal.addEventListener('click', function (e) {
       if (e.target === supportModal) closeSupportModal();
     });
+    if (bmacModal) {
+      bmacModal.addEventListener('click', function (e) {
+        if (e.target === bmacModal) closeBmacModal();
+      });
+    }
 
     // Close on ESC
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape') {
-        if (supportModal.style.display === 'flex') {
+        if (bmacModal && bmacModal.style.display === 'flex') {
+          closeBmacModal();
+        } else if (supportModal.style.display === 'flex') {
           closeSupportModal();
         } else if (transparencyModal.style.display === 'flex') {
           closeTransparencyModal();
@@ -295,11 +411,45 @@
       }
     });
 
-    // Copy UPI ID handler
-    const copyBtn = document.getElementById('web-upi-copy-action');
+    // Show Buy Me a Coffee / UPI panel every 2nd visit (visits 2, 4, 6, ...)
+    try {
+      const now = Date.now();
+      const lastVisitAt = parseInt(localStorage.getItem('ruhverse_last_visit_at') || '0', 10) || 0;
+      let visitCount = parseInt(localStorage.getItem('ruhverse_web_visit_count') || '0', 10) || 0;
+      let didIncrement = false;
+
+      if (now - lastVisitAt > 4000) {
+        visitCount += 1;
+        didIncrement = true;
+        localStorage.setItem('ruhverse_web_visit_count', String(visitCount));
+        localStorage.setItem('ruhverse_last_visit_at', String(now));
+      }
+
+      if (didIncrement && visitCount > 0 && visitCount % 2 === 0) {
+        setTimeout(function () {
+          const anyOpen =
+            supportModal.style.display === 'flex' ||
+            transparencyModal.style.display === 'flex';
+          if (!anyOpen) {
+            openBmacModal();
+          }
+        }, 1500);
+      }
+    } catch (_) {}
+
+    // Wake sleeping backend silently in background on every website access
+    try {
+      if (typeof fetch === 'function') {
+        fetch('/api/backend/warmup', { priority: 'low' }).catch(function () {});
+      }
+    } catch (_) {}
+
+    // Copy UPI ID handler (shared by support & second-visit modals)
     const upiVal = '8287593935@fam';
-    if (copyBtn) {
-      copyBtn.addEventListener('click', async function () {
+    function bindUpiCopy(btnId, labelId) {
+      const btn = document.getElementById(btnId);
+      if (!btn) return;
+      btn.addEventListener('click', async function () {
         try {
           if (navigator.clipboard && navigator.clipboard.writeText) {
             await navigator.clipboard.writeText(upiVal);
@@ -311,20 +461,22 @@
             document.execCommand('copy');
             document.body.removeChild(temp);
           }
-          const label = document.getElementById('web-upi-copy-text');
+          const label = document.getElementById(labelId);
           if (label) {
             label.textContent = 'Copied!';
-            copyBtn.style.color = '#1A4D2E';
-            copyBtn.style.borderColor = '#1A4D2E';
+            btn.style.color = '#1A4D2E';
+            btn.style.borderColor = '#1A4D2E';
             setTimeout(function () {
               label.textContent = 'Copy';
-              copyBtn.style.color = '';
-              copyBtn.style.borderColor = '';
+              btn.style.color = '';
+              btn.style.borderColor = '';
             }, 3000);
           }
         } catch (err) {}
       });
     }
+    bindUpiCopy('web-upi-copy-action', 'web-upi-copy-text');
+    bindUpiCopy('bmac-upi-copy-action', 'bmac-upi-copy-text');
   }
 
   function init() {

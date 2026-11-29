@@ -10,7 +10,7 @@ import {
 } from 'react-native';
 import RenderHtml from 'react-native-render-html';
 import { Ionicons } from '@expo/vector-icons';
-import { Colors } from '../constants/colors';
+import { Colors, Fonts } from '../constants/colors';
 import { useTheme } from '../context/ThemeContext';
 import { useBookmarks } from '../context/BookmarkContext';
 import { getArticleBySlug } from '../services/cacheService';
@@ -68,57 +68,59 @@ export default function ArticleDetailScreen({ route, navigation }) {
   const tagsStyles = {
     body: {
       color: theme.textMain,
-      fontSize: 16 + fontSizeOffset,
-      lineHeight: 26 + fontSizeOffset,
+      fontSize: 16.5 + fontSizeOffset,
+      lineHeight: 28 + fontSizeOffset,
     },
     p: {
       color: theme.textMain,
-      marginBottom: 16,
-      lineHeight: 26 + fontSizeOffset,
-      fontSize: 16 + fontSizeOffset,
+      marginBottom: 18,
+      lineHeight: 28 + fontSizeOffset,
+      fontSize: 16.5 + fontSizeOffset,
     },
     h1: {
-      color: theme.primaryDark,
-      fontSize: 22 + fontSizeOffset,
-      fontWeight: '800',
-      marginTop: 24,
+      color: theme.text,
+      fontFamily: Fonts.display,
+      fontSize: 23 + fontSizeOffset,
+      fontWeight: '700',
+      marginTop: 28,
       marginBottom: 12,
-      lineHeight: 30,
+      lineHeight: 32,
     },
     h2: {
-      color: theme.primaryDark,
+      color: theme.text,
+      fontFamily: Fonts.display,
       fontSize: 20 + fontSizeOffset,
-      fontWeight: '800',
-      marginTop: 24,
+      fontWeight: '700',
+      marginTop: 26,
       marginBottom: 12,
       lineHeight: 28,
     },
     h3: {
       color: theme.primary,
-      fontSize: 18 + fontSizeOffset,
+      fontSize: 17.5 + fontSizeOffset,
       fontWeight: '700',
-      marginTop: 18,
+      marginTop: 20,
       marginBottom: 8,
-      lineHeight: 24,
+      lineHeight: 25,
     },
     h4: {
       color: theme.text,
       fontSize: 16 + fontSizeOffset,
       fontWeight: '700',
-      marginTop: 14,
+      marginTop: 16,
       marginBottom: 6,
     },
     blockquote: {
       backgroundColor: theme.goldSoft,
       borderLeftColor: theme.gold,
-      borderLeftWidth: 3.5,
-      paddingHorizontal: 16,
-      paddingVertical: 14,
-      marginVertical: 16,
-      borderRadius: 10,
-      color: theme.primaryDark,
+      borderLeftWidth: 4,
+      paddingHorizontal: 18,
+      paddingVertical: 16,
+      marginVertical: 20,
+      borderRadius: 12,
+      color: theme.textMain,
       fontStyle: 'italic',
-      lineHeight: 24 + fontSizeOffset,
+      lineHeight: 26 + fontSizeOffset,
     },
     ul: {
       marginVertical: 12,
@@ -437,10 +439,11 @@ const styles = StyleSheet.create({
   },
   title: {
     color: Colors.text,
+    fontFamily: Fonts.display,
     fontSize: 24,
-    fontWeight: '800',
-    lineHeight: 33,
-    marginBottom: 8,
+    fontWeight: '700',
+    lineHeight: 34,
+    marginBottom: 10,
     letterSpacing: -0.3,
   },
   titleDividerRow: {

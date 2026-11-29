@@ -1,7 +1,7 @@
 import React from 'react';
 import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { Colors } from '../constants/colors';
+import { Colors, Fonts } from '../constants/colors';
 import { useBookmarks } from '../context/BookmarkContext';
 
 import { Share } from 'react-native';
@@ -160,8 +160,8 @@ const styles = StyleSheet.create({
   card: {
     backgroundColor: Colors.surface,
     borderRadius: 22,
-    marginHorizontal: 20,
-    marginBottom: 20,
+    marginHorizontal: 18,
+    marginBottom: 18,
     overflow: 'hidden',
     borderWidth: 1,
     borderColor: Colors.glassBorderSubtle,
@@ -203,16 +203,17 @@ const styles = StyleSheet.create({
   },
   title: {
     color: Colors.text,
-    fontSize: 18,
-    fontWeight: '800',
-    lineHeight: 25,
+    fontFamily: Fonts.display,
+    fontSize: 18.5,
+    fontWeight: '700',
+    lineHeight: 26,
     marginBottom: 8,
     letterSpacing: -0.2,
   },
   excerpt: {
     color: Colors.textSecondary,
     fontSize: 13.5,
-    lineHeight: 20,
+    lineHeight: 21,
     marginBottom: 14,
   },
   footerRow: {

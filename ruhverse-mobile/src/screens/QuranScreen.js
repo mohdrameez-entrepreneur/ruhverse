@@ -9,7 +9,7 @@ import {
   TouchableOpacity,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { Colors } from '../constants/colors';
+import { Colors, Fonts } from '../constants/colors';
 import surahsData from '../../assets/quran/surahs.json';
 import { getCachedSurahNumbers } from '../services/quranService';
 import { useTheme } from '../context/ThemeContext';
@@ -162,7 +162,7 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.background,
   },
   headerBox: {
-    paddingHorizontal: 20,
+    paddingHorizontal: 18,
     paddingTop: 14,
     paddingBottom: 12,
     backgroundColor: Colors.background,
@@ -215,7 +215,7 @@ const styles = StyleSheet.create({
     fontWeight: '700',
   },
   listContent: {
-    paddingHorizontal: 20,
+    paddingHorizontal: 18,
     paddingBottom: 115,
     paddingTop: 8,
   },
@@ -249,8 +249,9 @@ const styles = StyleSheet.create({
   },
   surahEnglish: {
     color: Colors.text,
-    fontSize: 16.5,
-    fontWeight: '800',
+    fontFamily: Fonts.display,
+    fontSize: 17,
+    fontWeight: '700',
     letterSpacing: -0.2,
   },
   surahTranslation: {

@@ -52,7 +52,8 @@
       "expo-font",
       "expo-status-bar",
       "expo-audio",
-      "expo-updates"
+      "expo-updates",
+      "./plugins/withAndroidOptimization"
     ],
     "extra": {
       "eas": {

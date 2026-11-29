@@ -66,7 +66,7 @@ const SUPABASE_AUTH_URL = SUPABASE_URL ? `${SUPABASE_URL}/auth/v1` : '';
 const SUPABASE_REST_URL = SUPABASE_URL ? `${SUPABASE_URL}/rest/v1` : '';
 const SUPABASE_ENABLED = Boolean(SUPABASE_URL && SUPABASE_ANON_KEY);
 const SUPABASE_ADMIN_ENABLED = Boolean(SUPABASE_URL && SUPABASE_SERVICE_ROLE_KEY);
-const DJANGO_BACKEND_URL = normalizeWhitespace(process.env.DJANGO_BACKEND_URL || "").replace(/\/+$/, "");
+const DJANGO_BACKEND_URL = normalizeWhitespace(process.env.DJANGO_BACKEND_URL || "https://ruhverse-mkw1.onrender.com").replace(/\/+$/, "");
 
 let lastBackendWarmupTime = 0;
 function triggerBackendWarmup() {
@@ -74,7 +74,10 @@ function triggerBackendWarmup() {
   const now = Date.now();
   if (now - lastBackendWarmupTime < 180000) return;
   lastBackendWarmupTime = now;
-  fetch(`${DJANGO_BACKEND_URL}/api/health/`, { timeout: 25000 }).catch(() => {});
+  const options = typeof AbortSignal !== 'undefined' && typeof AbortSignal.timeout === 'function'
+    ? { signal: AbortSignal.timeout(25000) }
+    : {};
+  fetch(`${DJANGO_BACKEND_URL}/api/health/`, options).catch(() => {});
 }
 
 const SUPABASE_HTTP_TIMEOUT_MS = Math.max(3000, Number(process.env.SUPABASE_HTTP_TIMEOUT_MS) || 15000);
@@ -1552,6 +1555,13 @@ async function serveQuranPage(req, res, initialSurahIndex, canonicalPathOverride
     res.send(fallback);
   }
 }
+
+// --- Backend Warmup endpoint ---
+app.get('/api/backend/warmup', (req, res) => {
+  triggerBackendWarmup();
+  res.setHeader('Cache-Control', 'no-store');
+  res.json({ ok: true });
+});
 
 // --- Quran API endpoints ---
 app.get('/api/quran-data', async (req, res) => {
