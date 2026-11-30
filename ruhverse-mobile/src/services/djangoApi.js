@@ -142,10 +142,11 @@ export async function verifySessionWithBackend(token) {
 export function warmupBackend() {
   try {
     const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), 25000);
+    const timeoutId = setTimeout(() => controller.abort(), 60000);
     fetch(`${DEFAULT_BACKEND_URL}/health/`, { signal: controller.signal })
       .then(() => clearTimeout(timeoutId))
       .catch(() => clearTimeout(timeoutId));
+    fetch('https://ruhverse.online/api/backend/warmup').catch(() => {});
   } catch (_) {
     // Non-blocking, completely silent
   }

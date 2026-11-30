@@ -1563,6 +1563,21 @@ app.get('/api/backend/warmup', (req, res) => {
   res.json({ ok: true });
 });
 
+// --- Mobile App Version Check endpoint ---
+app.get('/api/app-version', (req, res) => {
+  res.setHeader('Cache-Control', 'no-store');
+  res.json({
+    latestVersion: normalizeWhitespace(process.env.MOBILE_LATEST_VERSION || '1.0.0'),
+    minSupportedVersion: normalizeWhitespace(process.env.MOBILE_MIN_VERSION || '1.0.0'),
+    forceUpdate: String(process.env.MOBILE_FORCE_UPDATE || '').toLowerCase() === 'true',
+    playStoreUrl: 'https://play.google.com/store/apps/details?id=com.ruhverse.app',
+    releaseNotes: normalizeWhitespace(
+      process.env.MOBILE_RELEASE_NOTES ||
+        'Includes UI refinements, smoother Quran & prayer experience, and performance optimizations.'
+    ),
+  });
+});
+
 // --- Quran API endpoints ---
 app.get('/api/quran-data', async (req, res) => {
   try {
