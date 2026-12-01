@@ -411,31 +411,15 @@
       }
     });
 
-    // Show Buy Me a Coffee / UPI panel every 2nd visit (visits 2, 4, 6, ...)
-    try {
-      const now = Date.now();
-      const lastVisitAt = parseInt(localStorage.getItem('ruhverse_last_visit_at') || '0', 10) || 0;
-      let visitCount = parseInt(localStorage.getItem('ruhverse_web_visit_count') || '0', 10) || 0;
-      let didIncrement = false;
-
-      if (now - lastVisitAt > 4000) {
-        visitCount += 1;
-        didIncrement = true;
-        localStorage.setItem('ruhverse_web_visit_count', String(visitCount));
-        localStorage.setItem('ruhverse_last_visit_at', String(now));
+    // Show Buy Me a Coffee / UPI support panel whenever user visits the website
+    setTimeout(function () {
+      const anyOpen =
+        supportModal.style.display === 'flex' ||
+        transparencyModal.style.display === 'flex';
+      if (!anyOpen) {
+        openBmacModal();
       }
-
-      if (didIncrement && visitCount > 0 && visitCount % 2 === 0) {
-        setTimeout(function () {
-          const anyOpen =
-            supportModal.style.display === 'flex' ||
-            transparencyModal.style.display === 'flex';
-          if (!anyOpen) {
-            openBmacModal();
-          }
-        }, 1500);
-      }
-    } catch (_) {}
+    }, 1500);
 
     // Wake sleeping backend silently in background on every website access
     try {
